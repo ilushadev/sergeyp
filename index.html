@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>SergeyP — Виноград</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="title">SergeyP — Виноград</h1>
+        <div class="search-wrap">
+          <div class="search-input-container">
+            <input id="searchInput" class="search-input" type="search" placeholder="Пошук за назвою, терміном, кольором, смаком або ціною" autocomplete="off" />
+            <button id="clearSearchBtn" class="search-icon-btn clear-btn" title="Очистити пошук">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button id="filterSearchBtn" class="search-icon-btn filter-btn" title="Фільтри пошуку">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 3H2L10 12.46V19L14 21V12.46L22 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="filters-wrap">
+          <div class="filters-row">
+            <button id="filterAll" class="filter-btn active" data-filter="all">Всі сорти</button>
+            <button id="filterKishmish" class="filter-btn" data-filter="kishmish">Кишмиш</button>
+          </div>
+          <button id="contactBtn" class="contact-btn">Зв'язок з автором</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Сорти винограду</h2>
+          <span id="countAll" class="count-badge">0</span>
+        </div>
+        <div class="cards-container" id="cardsAllContainer">
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Кишмиш</h2>
+          <span id="countKM" class="count-badge">0</span>
+        </div>
+        <p class="section-note">Окрема добірка безнасінних сортів (6 позицій).</p>
+        <div class="cards-container" id="cardsKmContainer">
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> SergeyP by IlushaCoder</small>
+      </div>
+    </footer>
+
+    <div id="contactModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Зв'язок з автором</h3>
+          <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6.62 10.79C8.06 13.62 10.38 15.93 13.21 17.38L15.41 15.18C15.68 14.91 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <div class="contact-label">Телефон</div>
+                <a href="tel:+380997289984" class="contact-link">+38 (099) 728-99-84</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12C2 13.54 2.34 14.99 2.95 16.29L2 22L7.71 21.05C9.01 21.66 10.46 22 12 22C17.52 22 22 17.52 22 12S17.52 2 11.99 2ZM12 20C10.74 20 9.54 19.81 8.43 19.47L8 19.32L4.68 19.97L5.33 16.65L5.18 16.22C4.84 15.11 4.65 13.91 4.65 12.65C4.65 7.92 8.27 4.15 12.65 4.15C17.03 4.15 20.65 7.92 20.65 12.65C20.65 17.38 17.03 21.15 12.65 21.15H12Z" fill="currentColor"/>
+                  <path d="M17.5 12.5C17.78 12.5 18 12.28 18 12S17.78 11.5 17.5 11.5S17 11.72 17 12S17.22 12.5 17.5 12.5Z" fill="currentColor"/>
+                  <path d="M15.5 12.5C15.78 12.5 16 12.28 16 12S15.78 11.5 15.5 11.5S15 11.72 15 12S15.22 12.5 15.5 12.5Z" fill="currentColor"/>
+                  <path d="M13.5 12.5C13.78 12.5 14 12.28 14 12S13.78 11.5 13.5 11.5S13 11.72 13 12S13.22 12.5 13.5 12.5Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <div class="contact-label">Viber</div>
+                <a href="viber://chat?number=+380997289984" class="contact-link">Написати в Viber</a>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="modal-btn modal-btn-secondary" id="closeModal">Закрити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="filterModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Фільтри пошуку</h3>
+          <span class="modal-close" id="closeFilterModal">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="filter-sections">
+            <div class="filter-section">
+              <h4 class="filter-section-title">Назва</h4>
+              <input type="text" id="filterName" class="filter-input" placeholder="Введіть назву сорту">
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Термін дозрівання (днів)</h4>
+              <div class="filter-range">
+                <input type="number" id="filterDaysMin" class="filter-input" placeholder="Мін" min="0">
+                <span class="filter-range-separator">—</span>
+                <input type="number" id="filterDaysMax" class="filter-input" placeholder="Макс" min="0">
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Колір</h4>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" value="білий" class="filter-checkbox">
+                  <span class="filter-option-text">Білий</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="жовтий" class="filter-checkbox">
+                  <span class="filter-option-text">Жовтий</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="рожевий" class="filter-checkbox">
+                  <span class="filter-option-text">Рожевий</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="червоний" class="filter-checkbox">
+                  <span class="filter-option-text">Червоний</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="фіолетовий" class="filter-checkbox">
+                  <span class="filter-option-text">Фіолетовий</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="синій" class="filter-checkbox">
+                  <span class="filter-option-text">Синій</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Смак</h4>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="checkbox" value="солодкий" class="filter-checkbox">
+                  <span class="filter-option-text">Солодкий</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="гармонійний" class="filter-checkbox">
+                  <span class="filter-option-text">Гармонійний</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="мускат" class="filter-checkbox">
+                  <span class="filter-option-text">Мускат</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <h4 class="filter-section-title">Ціна (грн)</h4>
+              <div class="filter-range">
+                <input type="number" id="filterPriceMin" class="filter-input" placeholder="Мін" min="0">
+                <span class="filter-range-separator">—</span>
+                <input type="number" id="filterPriceMax" class="filter-input" placeholder="Макс" min="0">
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button class="modal-btn" id="clearFiltersBtn">Очистити</button>
+            <button class="modal-btn modal-btn-primary" id="applyFiltersBtn">Застосувати</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
